@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quimicors - Suministro Médico</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/extra.css">
+    <style>
+      /* Iconos de marca (WhatsApp / Gmail / Instagram) */
+      .brand-ico{width:22px;height:22px;vertical-align:middle;margin-right:.5rem;flex-shrink:0}
+      .info-item strong{display:inline-flex;align-items:center;gap:.25rem}
+      .social-btn img{width:18px;height:18px}
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="img/logo.png.jpeg" alt="Logo" class="logo-img">
+            <span class="logo-text">Quimicors</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li>
+                <button id="cart-toggle" class="cart-btn" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="badge">Certificación de Calidad Médica</span>
+            <h1>Suministro vital de <span class="highlight">medicamentos oncológicos</span></h1>
+            <p>En Quimicors nos especializamos en la distribución segura y oportuna de tratamientos para quimioterapia, asegurando que clínicas y hospitales cuenten con los recursos necesarios para salvar vidas.</p>
+            <div class="hero-buttons">
+                <a href="#productos" class="btn btn-primary">Ver Productos →</a>
+                <a href="#contacto" class="btn btn-outline">Contactar Asesor</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="img/especialista.png" alt="Especialista">
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="products">
+        <div class="section-title">
+            <span class="subtitle">LÍNEA ONCOLÓGICA</span>
+            <h2>Nuestros Medicamentos Especializados</h2>
+            <p>Ofrecemos opciones terapéuticas críticas de la más alta calidad.</p>
+        </div>
+
+        <div class="product-grid">
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/docetaxel.jpg" alt="Docetaxel" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>Docetaxel (Taxanos)</h3><span class="price">$4000.00</span></div>
+                    <p>Quimioterapéutico citotóxico que detiene la división celular estabilizando los microtúbulos y bloqueando la mitosis.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('Docetaxel', 4000)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/paclitaxel.jpg" alt="Paclitaxel" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>Paclitaxel</h3><span class="price">$3500.00</span></div>
+                    <p>Concentrado para solución de infusión 6 mg/ml. Indicado en tratamientos oncológicos por vía intravenosa.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('Paclitaxel', 3500)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/cisplatino.jpg" alt="Cisplatino" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>Cisplatino</h3><span class="price">$400.00</span></div>
+                    <p>Fármaco de quimioterapia a base de platino para tratar varios tipos de cáncer. Solución 50 mg / 50 ml.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('Cisplatino', 400)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/cistincare.jpg" alt="CistinCare" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>CistinCare 50mg</h3><span class="price">$550.00</span></div>
+                    <p>Inyección de Cisplatino 50 mg / 50 ml. Uso intravenoso bajo supervisión médica especializada.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('CistinCare 50mg', 550)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/vinblastina.jpg" alt="Vinblastina" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>Vinblastina 10 mg</h3><span class="price">$700.00</span></div>
+                    <p>Alcaloide de vinca derivado de Catharanthus roseus que bloquea la división celular impidiendo la formación de microtúbulos.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('Vinblastina 10mg', 700)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrap"><img src="img/diranovyl.jpg" alt="Diranovyl Vinblastina" class="card-img-el"></div>
+                <div class="card-body">
+                    <div class="card-header"><h3>Diranovyl Vinblastina</h3><span class="price">$850.00</span></div>
+                    <p>Solución inyectable 10 mg con frasco ámpula liofilizado y ampolleta de 10 mL de diluyente.</p>
+                    <button class="btn btn-primary full-width" onclick="addToCart('Diranovyl Vinblastina', 850)">Añadir al Carrito</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="about">
+        <div class="about-text">
+            <span class="subtitle">SOBRE QUIMICORS</span>
+            <h2>Comprometidos con la vida y la salud</h2>
+            <p>Desde nuestra fundación, nos hemos dedicado a ser el puente más seguro y eficiente entre los laboratorios fabricantes y las instituciones de salud. Nuestro riguroso control de calidad y sistema de cadena de frío garantizan que cada tratamiento llegue en condiciones óptimas.</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-box"><h3>150+</h3><p>Hospitales Aliados</p></div>
+            <div class="stat-box"><h3>12</h3><p>Años de Experiencia</p></div>
+            <div class="stat-box"><h3>50k+</h3><p>Pacientes Beneficiados</p></div>
+            <div class="stat-box"><h3>100%</h3><p>Cobertura Nacional</p></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+        <div class="section-title">
+            <span class="subtitle">CONTACTO</span>
+            <h2>Comuníquese con nuestros especialistas</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Información Directa</h3>
+
+                <div class="info-item">
+                    <strong>
+                      <!-- Icono oficial WhatsApp -->
+                      <svg class="brand-ico" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="#25D366" d="M16 .5C7.44.5.5 7.44.5 16c0 2.82.74 5.47 2.04 7.77L.5 31.5l7.93-2.02A15.45 15.45 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5z"/>
+                        <path fill="#fff" d="M23.6 19.6c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.08-.3-.15-1.27-.47-2.43-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.23 5.13 4.52.72.31 1.28.5 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35z"/>
+                      </svg>
+                      WhatsApp
+                    </strong>
+                    <p>
+                        <a href="https://wa.me/525516177050" target="_blank" rel="noopener" class="wa-link">
+                            55 1617 7050
+                        </a>
+                    </p>
+                </div>
+
+                <div class="info-item">
+                    <strong>
+                      <!-- Icono oficial Gmail -->
+                      <svg class="brand-ico" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path fill="#4285F4" d="M44 11.5v25c0 1.4-1.1 2.5-2.5 2.5H38V18.2L24 28.5 10 18.2V39H6.5C5.1 39 4 37.9 4 36.5v-25C4 9.6 6.2 8.6 7.7 9.7L24 21.7l16.3-12c1.5-1.1 3.7 0 3.7 1.8z"/>
+                        <path fill="#34A853" d="M10 39V18.2l14 10.3V39H10z"/>
+                        <path fill="#FBBC04" d="M38 39V18.2L24 28.5V39h14z"/>
+                        <path fill="#EA4335" d="M4 11.5v6.7L24 33 10 18.2 4 11.5z" opacity=".0"/>
+                        <path fill="#C5221F" d="M4 36.5v-25c0-1.9 2.2-2.9 3.7-1.8L10 11.4v6.8L4 11.5v25c0 1.4 1.1 2.5 2.5 2.5H10v-6.8l-6-4.7z" opacity="0"/>
+                      </svg>
+                      Correo Electrónico
+                    </strong>
+                    <p><a href="mailto:rl3052105@gmail.com">rl3052105@gmail.com</a></p>
+                </div>
+
+                <div class="info-item">
+                    <strong>📍 Dirección</strong>
+                    <p>Avenida Insurgente Sur, CDMX, México</p>
+                </div>
+
+                <!-- 🌐 REDES SOCIALES -->
+                <div class="info-item">
+                    <strong>🌐 Síguenos</strong>
+                    <div class="social-links">
+                        <a href="https://instagram.com/quimicors" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+                          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                              <radialGradient id="ig" cx="30%" cy="107%" r="150%">
+                                <stop offset="0%" stop-color="#fdf497"/>
+                                <stop offset="5%" stop-color="#fdf497"/>
+                                <stop offset="45%" stop-color="#fd5949"/>
+                                <stop offset="60%" stop-color="#d6249f"/>
+                                <stop offset="90%" stop-color="#285AEB"/>
+                              </radialGradient>
+                            </defs>
+                            <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig)"/>
+                            <circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+                            <circle cx="17.5" cy="6.5" r="1.2" fill="#fff"/>
+                          </svg>
+                          Instagram
+                        </a>
+                        <a href="https://wa.me/525516177050" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">
+                          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path fill="#25D366" d="M16 .5C7.44.5.5 7.44.5 16c0 2.82.74 5.47 2.04 7.77L.5 31.5l7.93-2.02A15.45 15.45 0 0 0 16 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5z"/>
+                            <path fill="#fff" d="M23.6 19.6c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.96 1.18-.18.2-.35.22-.65.08-.3-.15-1.27-.47-2.43-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.23 5.13 4.52.72.31 1.28.5 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35z"/>
+                          </svg>
+                          WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario conectado a la base de datos -->
+            <form class="contact-form" onsubmit="sendContactForm(event)">
+                <input type="text" id="form-nombre" placeholder="Nombre" required maxlength="100">
+                <input type="text" id="form-institucion" placeholder="Institución o Clínica" required maxlength="150">
+                <input type="email" id="form-correo" placeholder="Correo Institucional" required maxlength="254">
+                <textarea id="form-mensaje" placeholder="Mensaje o Requerimiento" rows="4" required maxlength="2000"></textarea>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                <p id="form-status" class="form-status"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- CARRITO -->
+    <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+    <aside id="cart-panel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Tu Carrito 🛒</h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cart-total">$0.00</strong>
+            </div>
+            <button class="btn btn-primary full-width" onclick="checkoutWhatsApp()">
+                Finalizar pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
